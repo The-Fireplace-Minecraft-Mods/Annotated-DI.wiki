@@ -1,0 +1,3 @@
+In some cases, it may be necessary to access the Injector directly, such as when you're in an entrypoint added by another mod - it's generally better to avoid it if possible, but you can call `DIContainer.get()` to access to the Injector.
+
+To do more advanced configuration of your injections, you can use the `di-module` entrypoint with a class implementing `DIModuleCreator`. See [Guice's documentation](https://github.com/google/guice/wiki) for more information on Modules.
