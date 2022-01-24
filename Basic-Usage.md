@@ -1,0 +1,90 @@
+# What is `@Implementation`?
+One of the key differences between Annotated DI and plain Guice is the `@Implementation` annotation. This automatically sets up a binding from the interface to its implementation class. The advantage to this is that we can create bindings 1. without the API having a compile-time dependency on the implementation and 2. without a large configuration file somewhere pointing all the API interfaces to their implementations.
+
+### Simple Example
+So we can have an interface, let's call it `MonsterFactory`, which we want injected somewhere. Then we have a class `StandardMonsterFactory`, which implements this interface.
+`MonsterFactory.java` (part of the API)
+```
+interface MonsterFactory {
+    void createMonster();
+}
+```
+`StandardMonsterFactory.java` (implementation detail, part of your mod)
+```
+@Implementation
+class StandardMonsterFactory implements MonsterFactory {
+    void createMonster() {
+        //do something
+    }
+}
+```
+
+## Injecting dependencies
+Any class that is being injected can have a public constructor annotated with `@Inject` to have its parameters injected using dependency injection. For example, we have a class `MyMonsterSpawner` which needs a `MonsterFactory` to create monsters. We can make the constructor as follows.
+```
+class MyMonsterSpawner {
+    private final MonsterFactory monsterFactory;
+
+    @Inject
+    public MyMonsterSpawner(MonsterFactory monsterFactory) {
+        this.monsterFactory = monsterFactory;
+    }
+}
+```
+Ideally since this is going to be dependency injected, we'll also have this file behind an interface, so MyMonsterSpawner would realistically end up more like:
+```
+@Implementation
+class MyMonsterSpawner implements MonsterSpawner {
+    private final MonsterFactory monsterFactory;
+
+    @Inject
+    public MyMonsterSpawner(MonsterFactory monsterFactory) {
+        this.monsterFactory = monsterFactory;
+    }
+
+    // Some implemented method here
+}
+```
+
+## Creating singletons
+By default, a new instance is created each time your implementation is injected. There are many times where you may want a class to be a singleton. To do this, add `@Singleton` to your implementation class.
+For example, with the `MyMonsterSpawner` discussed above, let's say we only ever want a single `MyMonsterSpawner` to exist, and re-use it wherever `MonsterSpawner` is injected. The class would become the following:
+```
+@Singleton
+@Implementation
+class MyMonsterSpawner implements MonsterSpawner {
+    private final MonsterFactory monsterFactory;
+
+    @Inject
+    public MyMonsterSpawner(MonsterFactory monsterFactory) {
+        this.monsterFactory = monsterFactory;
+    }
+
+    // Some implemented method here
+}
+```
+
+## Named implementations (Binding Annotations)
+There are times when you need an implementation that is different from the one that is injected by default. This can be achieved with the same interface by using a Named implementation.
+For example, say we have a special implementation of `MonsterFactory` that creates monsters faster, but is only safe to use in specific cases. Let's call it `UnsafeMonsterFactory`. Our specific case that needs it is the `SkyMonsterSpawner`. The code would look something like:
+`UnsafeMonsterFactory.java`
+```
+@Implementation(name="unsafe")
+class UnsafeMonsterFactory implements MonsterFactory {
+    void createMonster() {
+        //do something
+    }
+}
+```
+`SkyMonsterSpawner.java`
+```
+class SkyMonsterSpawner implements MonsterSpawner {
+    private final MonsterFactory unsafeMonsterFactory;
+
+    @Inject
+    public SkyMonsterSpawner(@Named("unsafe") MonsterFactory unsafeMonsterFactory) {
+        this.unsafeMonsterFactory = unsafeMonsterFactory;
+    }
+}
+```
+Note that Guice [recommends using purpose-built annotations instead of Named](https://github.com/google/guice/wiki/BindingAnnotations#named) since they are more easily type checked, **however** these are not supported with `@Implementation` based bindings. Please create manual bindings with the [`di-module` entrypoint](https://github.com/The-Fireplace-Minecraft-Mods/Annotated-DI/wiki/Advanced-Usage) if you need custom Binding Annotations.
