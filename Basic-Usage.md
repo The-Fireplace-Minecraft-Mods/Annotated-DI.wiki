@@ -88,3 +88,6 @@ class SkyMonsterSpawner implements MonsterSpawner {
 }
 ```
 Note that Guice [recommends using purpose-built annotations instead of Named](https://github.com/google/guice/wiki/BindingAnnotations#named) since they are more easily type checked, **however** these are not supported with `@Implementation` based bindings. Please create manual bindings with the [`di-module` entrypoint](https://github.com/The-Fireplace-Minecraft-Mods/Annotated-DI/wiki/Advanced-Usage) if you need custom Binding Annotations.
+
+## `@EnvType` recognition
+Note that `@Implementation` recognizes when a class has been annotated with `@EnvType` and will not load the class if in the incorrect environment. Please make sure client side classes annotated with `@Implementation` are annotated with `@EnvType` so they do not get class loaded on a dedicated server.
