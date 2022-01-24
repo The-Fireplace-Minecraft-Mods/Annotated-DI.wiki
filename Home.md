@@ -6,7 +6,7 @@ So now for the important question that some may be asking,
 ## _why_?
 Or more specifically, why do this in a Minecraft mod when there are other ways to set things up already?
 
-To start off with, my main public-facing use for this is designing the APIs for my mods. Specifically, I have my mods that use this keep the API as a separate source set containing (mostly) interfaces. There are a few times it may be useful to include a class (e.g. a handled exception class when some method in the interface throws it), but for the most part, only interfaces are exposed. Obviously, this approach may have to change a bit when dealing with content mods or other mods which have abstractions that extend Minecraft's files, but in general, I try to keep the APIs as abstract as possible.
+To start off with, my main use for this is designing the APIs for my mods. Specifically, I have my mods that use this keep the API as a separate source set containing (mostly) interfaces. There are a few times it may be useful to include a class (e.g. a handled exception class when some method in the interface throws it), but for the most part, only interfaces are exposed. Obviously, this approach may have to change a bit when dealing with content mods or other mods which have abstractions that extend Minecraft's files, but in general, I try to keep the APIs as abstract as possible.
 
 I've found several advantages in developing my mods using this pattern.
 ### 1. Separation of concerns
