@@ -91,3 +91,24 @@ Note that Guice [recommends using purpose-built annotations instead of Named](ht
 
 ## `@EnvType` recognition
 Note that `@Implementation` recognizes when a class has been annotated with `@EnvType` and will not load the class if in the incorrect environment. Please make sure client side classes annotated with `@Implementation` are annotated with `@EnvType` so they do not get class loaded on a dedicated server.
+
+## Binding with multiple interfaces
+By default,`@Implementation` is designed to detect and bind to a single interface. If your implementation implements multiple interfaces, or needs to bind to multiple, you should set the `value` parameter to the fully qualified class name(s). Let's re-use the example of a `SimpleMonsterFactory` with multiple interfaces.
+First one, we only want to inject for MonsterFactory:
+```
+@Implementation("com.mypackage.MonsterFactory")
+class StandardMonsterFactory implements MonsterFactory, SomeOtherInterface {
+    void createMonster() {
+        //do something
+    }
+}
+```
+Second example, we also want this injected for `SomeOtherInterface`:
+```
+@Implementation({"com.mypackage.MonsterFactory", "com.mypackage.SomeOtherInterface"})
+class StandardMonsterFactory implements MonsterFactory, SomeOtherInterface {
+    void createMonster() {
+        //do something
+    }
+}
+```
