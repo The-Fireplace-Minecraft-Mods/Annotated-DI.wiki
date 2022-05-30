@@ -1,8 +1,9 @@
+# Fabric Setup
 To use this with your mod, include the following in `build.gradle`:
 ```
 dependencies {
-  modImplementation "dev.the-fireplace:Annotated-DI:${project.annotateddi_version}"
-  annotationProcessor "dev.the-fireplace:Annotated-DI:${project.annotateddi_version}:processor"
+  modImplementation "dev.the-fireplace:Annotated-DI-Fabric:${project.annotateddi_version}"
+  annotationProcessor "dev.the-fireplace:Annotated-DI-Fabric-Processor:${project.annotateddi_version}"
 }
 ```
 And in `gradle.properties`:
@@ -19,3 +20,24 @@ After that, the easiest way to get access to the Injector (and make sure it's re
 `DedicatedServerModInitializer` => `DedicatedServerDIModInitializer`
 
 The initialization functions will now take one parameter, the Injector.
+
+# Forge Setup
+To use this with your mod, include the following in `build.gradle`:
+```
+dependencies {
+  implementation(fg.deobf("dev.the-fireplace:Annotated-DI-Forge:${project.annotateddi_version}"))
+  annotationProcessor "dev.the-fireplace:Annotated-DI-Forge-Processor:${project.annotateddi_version}"
+}
+```
+And in `gradle.properties`:
+```
+annotateddi_version=<mod version>+<minecraft version>
+```
+
+# Multiproject common module setup
+Assuming you're using Forge/Fabric modules to initialize your mod and you're just in need of Annotated DI files for compiling the common module, you can include the following in your common build.gradle:
+```
+dependencies {
+  implementation "dev.the-fireplace:Annotated-DI-Common:${project.annotateddi_version}"
+}
+```
