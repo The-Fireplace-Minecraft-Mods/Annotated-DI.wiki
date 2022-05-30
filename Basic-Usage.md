@@ -89,8 +89,11 @@ class SkyMonsterSpawner implements MonsterSpawner {
 ```
 Note that Guice [recommends using purpose-built annotations instead of Named](https://github.com/google/guice/wiki/BindingAnnotations#named) since they are more easily type checked, **however** these are not supported with `@Implementation` based bindings. Please create manual bindings with the [`di-module` entrypoint](https://github.com/The-Fireplace-Minecraft-Mods/Annotated-DI/wiki/Advanced-Usage) if you need custom Binding Annotations.
 
-## `@EnvType` recognition
-Note that `@Implementation` recognizes when a class has been annotated with `@EnvType` and will not load the class if in the incorrect environment. Please make sure client side classes annotated with `@Implementation` are annotated with `@EnvType` so they do not get class loaded on a dedicated server.
+## Environment specific files
+`@Implementation` has the `environment` property which can be set to `CLIENT` or `SERVER` to note if it should only load on a client or dedicated server. On Fabric, it recognizes when a class has been annotated with `@EnvType` and use that if the `environment` property hasn't been set. Please make sure client side classes annotated with `@Implementation` are marked as client-side so they do not get class loaded on a dedicated server.
+
+## Soft Dependency specific files
+`@Implementation` has the `dependencyModIds` property which can be set to any number of dependencies to note if it should only load when those mods are present. This is useful when dealing with Implementations you only want loaded if a certain soft-dependency is present.
 
 ## Binding with multiple interfaces
 By default,`@Implementation` is designed to detect and bind to a single interface. If your implementation implements multiple interfaces, or needs to bind to multiple, you should set the `value` parameter to the fully qualified class name(s). Let's re-use the example of a `SimpleMonsterFactory` with multiple interfaces.
