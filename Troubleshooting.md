@@ -1,1 +1,0 @@
-Be sure to add `@Environment(EnvType.CLIENT)` to injectable classes that are only meant to be on the client side.
