@@ -96,7 +96,7 @@ Note that Guice [recommends using purpose-built annotations instead of Named](ht
 `@Implementation` has the `dependencyModIds` property which can be set to any number of dependencies to note if it should only load when those mods are present. This is useful when dealing with Implementations you only want loaded if a certain soft-dependency is present.
 
 ## Binding with multiple interfaces
-By default,`@Implementation` is designed to detect and bind to a single interface. If your implementation implements multiple interfaces, or needs to bind to multiple, you should set the `value` parameter to the fully qualified class name(s). Let's re-use the example of a `SimpleMonsterFactory` with multiple interfaces.
+By default,`@Implementation` is designed to detect and bind to a single interface. If your implementation implements multiple interfaces, or needs to bind to multiple, you should set the `value` parameter to the fully qualified class name(s), or set the `allInterfaces` property to true. Let's re-use the example of a `SimpleMonsterFactory` with multiple interfaces.
 First one, we only want to inject for MonsterFactory:
 ```
 @Implementation("com.mypackage.MonsterFactory")
@@ -109,6 +109,15 @@ class StandardMonsterFactory implements MonsterFactory, SomeOtherInterface {
 Second example, we also want this injected for `SomeOtherInterface`:
 ```
 @Implementation({"com.mypackage.MonsterFactory", "com.mypackage.SomeOtherInterface"})
+class StandardMonsterFactory implements MonsterFactory, SomeOtherInterface {
+    void createMonster() {
+        //do something
+    }
+}
+```
+Second example, simplified:
+```
+@Implementation(allInterfaces=true)
 class StandardMonsterFactory implements MonsterFactory, SomeOtherInterface {
     void createMonster() {
         //do something
