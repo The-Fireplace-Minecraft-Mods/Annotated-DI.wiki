@@ -33,6 +33,7 @@ And in `gradle.properties`:
 ```
 annotateddi_version=<mod version>+<minecraft version>
 ```
+To get access to the Injector, you can call `Injectors.INSTANCE.getAutoInjector(yourModId)` within Forge's entrypoint.
 
 # Multiproject common module setup
 Assuming you're using Forge/Fabric modules to initialize your mod and you're just in need of Annotated DI files for compiling the common module, you can include the following in your common build.gradle:
