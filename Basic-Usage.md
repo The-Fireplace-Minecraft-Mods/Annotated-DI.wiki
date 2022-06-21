@@ -124,3 +124,6 @@ class StandardMonsterFactory implements MonsterFactory, SomeOtherInterface {
     }
 }
 ```
+
+# How do the Injectors work?
+As of Annotated DI 3.0.0, Injectors have been rewritten to handle mod-related scopes and errors within mods a little better. Originally, there was one global injector which pooled all mods' bindings. The problem with this was, if any mod had an error in their setup, it would break the whole thing and the loader would then blame Annotated DI. Which brings us to the current system: Each mod gets its own injector, which is a child of its dependencies' injectors, all the way up the tree to Annotated DI which is a parent to all the other Injectors. Mods initialize their own Injectors, which will only add their own bindings, and initialize dependencies' injectors if needed. Your mod's injector gains access to the dependencies' bindings. For more information, see [Guice's documentation on the scope of child injectors](https://google.github.io/guice/api-docs/3.0/javadoc/com/google/inject/Injector.html#createChildInjector(com.google.inject.Module...)).
